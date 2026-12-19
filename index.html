@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alexander Uba — Freelance DevOps & SRE</title>
+<meta name="description" content="Freelance DevOps & SRE in Hamburg. I turn manual infrastructure work into automation: Terraform, Ansible, Azure, AI agents.">
+<meta property="og:title" content="Alexander Uba — Freelance DevOps & SRE">
+<meta property="og:description" content="I turn manual infrastructure work into automation. Freelance, Hamburg.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Ctext x='16' y='21.5' font-family='-apple-system,Helvetica,Arial' font-size='14' font-weight='600' fill='white' text-anchor='middle'%3EAU%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --fg: #1d1d1f;
+    --muted: #6e6e73;       /* darker than before: readable (WCAG AA) */
+    --line: #e8e8ed;
+    --track: #f0f0f3;
+    --green: #30d158;
+    --accent: #0071e3;
+    --feature: #1d1d1f;
+    --r: 28px;
+    --gap: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000;
+      --card: #1c1c1e;
+      --fg: #f5f5f7;
+      --muted: #98989d;
+      --line: #2c2c2e;
+      --track: #2c2c2e;
+      --accent: #2997ff;
+      --feature: #141416;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+  }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+
+  .bento {
+    height: 100vh;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: var(--gap);
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    grid-template-areas:
+      "hero hero eng  time"
+      "hero hero ai   ai"
+      "up   with with with";
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--r);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; min-height: 60px; }
+  .viz { flex: 0 1 130px; min-width: 0; display: flex; justify-content: flex-end; padding-top: 4px; }
+  .label { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .big {
+    font-size: clamp(40px, 5.2vw, 64px);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .desc { font-size: 15px; line-height: 1.4; color: var(--muted); margin-top: 8px; min-height: 2.8em; }
+
+  /* ---------- Hero ---------- */
+  .hero { grid-area: hero; padding: 40px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 500; color: var(--muted);
+  }
+  .status::before {
+    content: ""; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green); box-shadow: 0 0 0 4px rgba(48,209,88,.15);
+  }
+  .hero h1 {
+    font-size: clamp(36px, 4.4vw, 56px);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+  }
+  .hero h1 span { color: var(--muted); }
+  .hero p { font-size: 17px; line-height: 1.45; color: var(--muted); max-width: 380px; margin-top: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .tags span {
+    font-size: 12px; font-weight: 500; padding: 5px 10px;
+    border-radius: 999px; background: var(--track); color: var(--fg);
+  }
+  .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 44px; padding: 0 22px; border-radius: 999px;
+    font-size: 15px; font-weight: 500; text-decoration: none;
+  }
+  .btn.primary { background: var(--fg); color: var(--bg); }
+  .btn.primary:hover { opacity: .85; }
+  .btn.ghost { color: var(--accent); padding: 0 8px; }
+  .btn.ghost:hover { text-decoration: underline; }
+
+  /* ---------- Engineers: 100 dots = 100 people ---------- */
+  .eng { grid-area: eng; }
+  .dots {
+    flex: 0 0 auto;
+    width: 60px; height: 60px;
+    background: radial-gradient(circle, var(--fg) 1.5px, transparent 1.8px) 0 0 / 6px 6px;
+    opacity: .85;
+  }
+
+  /* ---------- Time: before vs now bars ---------- */
+  .time { grid-area: time; }
+  .compare { display: grid; gap: 7px; width: 100%; }
+  .bar i { display: block; height: 6px; border-radius: 3px; background: var(--track); position: relative; }
+  .bar i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); border-radius: 3px; background: var(--muted); opacity: .5; }
+  .bar.now i::after { background: var(--green); opacity: 1; }
+
+  /* ---------- AI: the one dark card ---------- */
+  .ai {
+    grid-area: ai;
+    background: var(--feature);
+    color: #f5f5f7;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 24px;
+  }
+  @media (prefers-color-scheme: dark) { .ai { box-shadow: inset 0 0 0 1px #2c2c2e; } }
+  .ai .text { display: flex; flex-direction: column; justify-content: space-between; }
+  .ai .label, .ai .desc { color: #a1a1a6; }
+  .ai .big {
+    background: linear-gradient(90deg, #6e9bff, #c58cff 60%, #ff8fb1);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .orb {
+    flex: 0 0 auto; align-self: center;
+    width: clamp(70px, 9vw, 120px); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #8fb2ff, #9b6bff 45%, #ff7aa8 80%);
+    box-shadow: 0 0 60px rgba(155,107,255,.35);   /* static: no animation */
+  }
+
+  /* ---------- Uptime: status-page strip ---------- */
+  .up { grid-area: up; }
+  .strip {
+    width: 100%;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, var(--green) 0 4px, transparent 4px 7px);
+    border-radius: 2px;
+    opacity: .9;
+  }
+
+  /* ---------- Previously at ---------- */
+  .with { grid-area: with; }
+  .logos { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
+  .logos span { font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; letter-spacing: -0.03em; }
+
+  /* ---------- Tablet / mobile ---------- */
+  @media (max-width: 860px) {
+    .bento {
+      height: auto;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: none;
+      grid-auto-rows: auto;
+      grid-template-areas:
+        "hero hero"
+        "eng  time"
+        "ai   ai"
+        "up   with";
+    }
+    .card { padding: 22px; justify-content: flex-start; gap: 20px; }
+    .hero { padding: 32px 28px; gap: 40px; }
+    .top { flex-direction: column; gap: 12px; min-height: 70px; }
+    .viz { flex: none; width: 100%; justify-content: flex-start; padding-top: 0; }
+    .big { font-size: clamp(36px, 11vw, 44px); }
+    .desc { font-size: 14px; }
+    .ai { align-items: center; }
+    .ai .text { gap: 20px; justify-content: flex-start; }
+    .orb { width: 64px; }
+    .dots { width: 42px; height: 42px; background-size: 4.2px 4.2px;
+            background-image: radial-gradient(circle, var(--fg) 1px, transparent 1.3px); }
+    .logos { flex-direction: column; gap: 4px; }
+    .logos span { font-size: 17px; white-space: nowrap; }
+  }
+  @media (max-height: 640px) and (min-width: 861px) {
+    .bento { height: auto; min-height: 100vh; grid-auto-rows: minmax(190px, auto); }
+  }
+</style>
+</head>
+<body>
+<main class="bento">
+
+  <section class="card hero">
+    <span class="status">Available for projects</span>
+    <div>
+      <h1>Alexander Uba<br><span>DevOps &amp; SRE.</span></h1>
+      <p>I turn manual infrastructure work into automation. Freelance, Hamburg.</p>
+      <div class="tags">
+        <span>Terraform</span><span>Ansible</span><span>Azure</span>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/alexander-uba/">Get in touch on LinkedIn</a>
+    </div>
+  </section>
+
+  <section class="card eng">
+    <div class="top">
+      <span class="label">Enablement</span>
+      <div class="viz"><div class="dots" role="img" aria-label="100 dots, one per engineer"></div></div>
+    </div>
+    <div>
+      <div class="big">100+</div>
+      <p class="desc">engineers trained</p>
+    </div>
+  </section>
+
+  <section class="card time">
+    <div class="top">
+      <span class="label">Automation</span>
+      <div class="viz"><div class="compare" role="img" aria-label="Before: hours. Now: under 20 minutes.">
+        <div class="bar"><i style="--w:100%"></i></div>
+        <div class="bar now"><i style="--w:10%"></i></div>
+      </div></div>
+    </div>
+    <div>
+      <div class="big">&lt;20m</div>
+      <p class="desc">config time, was hours</p>
+    </div>
+  </section>
+
+  <section class="card ai">
+    <div class="text">
+      <span class="label">AI agents</span>
+      <div>
+        <div class="big">20+ teams</div>
+        <p class="desc">use the AI agents I built</p>
+      </div>
+    </div>
+    <div class="orb" aria-hidden="true"></div>
+  </section>
+
+  <section class="card up">
+    <div class="top">
+      <span class="label">Reliability</span>
+      <div class="viz"><div class="strip" aria-hidden="true"></div></div>
+    </div>
+    <div>
+      <div class="big">99.9%</div>
+      <p class="desc">uptime in production</p>
+    </div>
+  </section>
+
+  <section class="card with">
+    <span class="label">Previously at</span>
+    <div class="logos">
+      <span>Vattenfall</span>
+      <span>Schwarz Gruppe</span>
+      <span>Deutsche Bahn</span>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>
