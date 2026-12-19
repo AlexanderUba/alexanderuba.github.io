@@ -48,7 +48,7 @@
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
 
   .bento {
-    height: 100vh;
+    height: calc(100vh - 44px);   /* leaves room for the small footer */
     max-width: 1180px;
     margin: 0 auto;
     padding: var(--gap);
@@ -118,6 +118,20 @@
   .btn.ghost { color: var(--accent); padding: 0 8px; }
   .btn.ghost:hover { text-decoration: underline; }
 
+  /* Photo: round placeholder until the real picture is added.
+     To use a real photo, replace the <div class="avatar"> with
+     <img class="avatar" src="photo.jpg" alt="Alexander Uba"> */
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .avatar {
+    width: clamp(72px, 7.5vw, 96px); height: clamp(72px, 7.5vw, 96px); border-radius: 50%; flex: 0 0 auto;
+    object-fit: cover;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, #d2d2d7, #a1a1a6);
+    color: #fff; font-size: clamp(24px, 2.4vw, 30px); font-weight: 600; letter-spacing: -0.02em;
+    box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--line);
+  }
+  @media (prefers-color-scheme: dark) { .avatar { background: linear-gradient(135deg, #48484a, #2c2c2e); } }
+
   /* ---------- Engineers: 100 dots = 100 people ---------- */
   .eng { grid-area: eng; }
   .dots {
@@ -172,6 +186,16 @@
   .logos { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: baseline; }
   .logos span { font-size: clamp(18px, 1.8vw, 24px); font-weight: 600; letter-spacing: -0.03em; }
 
+  /* ---------- Footer ---------- */
+  .foot {
+    max-width: 1180px; margin: 0 auto; height: 44px;
+    padding: 0 calc(var(--gap) + 14px);
+    display: flex; align-items: center; gap: 16px;
+    font-size: 12px; color: var(--muted);
+  }
+  .foot a { color: var(--muted); text-decoration: none; }
+  .foot a:hover { color: var(--fg); text-decoration: underline; }
+
   /* ---------- Tablet / mobile ---------- */
   @media (max-width: 860px) {
     .bento {
@@ -181,8 +205,8 @@
       grid-auto-rows: auto;
       grid-template-areas:
         "hero hero"
-        "eng  time"
         "ai   ai"
+        "eng  time"
         "up   with";
     }
     .card { padding: 22px; justify-content: flex-start; gap: 20px; }
@@ -196,11 +220,12 @@
     .orb { width: 64px; }
     .dots { width: 42px; height: 42px; background-size: 4.2px 4.2px;
             background-image: radial-gradient(circle, var(--fg) 1px, transparent 1.3px); }
+    .avatar { width: 64px; height: 64px; font-size: 22px; }  /* phones: smaller photo */
     .logos { flex-direction: column; gap: 4px; }
     .logos span { font-size: 17px; white-space: nowrap; }
   }
   @media (max-height: 640px) and (min-width: 861px) {
-    .bento { height: auto; min-height: 100vh; grid-auto-rows: minmax(190px, auto); }
+    .bento { height: auto; min-height: calc(100vh - 44px); grid-auto-rows: minmax(190px, auto); }
   }
 </style>
 </head>
@@ -208,50 +233,53 @@
 <main class="bento">
 
   <section class="card hero">
-    <span class="status">Available for projects</span>
+    <div class="hero-top">
+      <img class="avatar" src="avatar.jpg" alt="Alexander Uba" width="96" height="96">
+      <span class="status" data-i18n="status">Available for projects</span>
+    </div>
     <div>
       <h1>Alexander Uba<br><span>DevOps &amp; SRE.</span></h1>
-      <p>I turn manual infrastructure work into automation. Freelance, Hamburg.</p>
+      <p data-i18n="pitch">I turn manual infrastructure work into automation. Freelance, Hamburg.</p>
       <div class="tags">
         <span>Terraform</span><span>Ansible</span><span>Azure</span>
       </div>
     </div>
     <div class="actions">
-      <a class="btn primary" href="https://www.linkedin.com/in/alexander-uba/">Get in touch on LinkedIn</a>
+      <a class="btn primary" href="https://www.linkedin.com/in/alexander-uba/" data-i18n="cta">Get in touch on LinkedIn</a>
     </div>
   </section>
 
   <section class="card eng">
     <div class="top">
-      <span class="label">Enablement</span>
-      <div class="viz"><div class="dots" role="img" aria-label="100 dots, one per engineer"></div></div>
+      <span class="label" data-i18n="l_eng">Enablement</span>
+      <div class="viz"><div class="dots" role="img" aria-label="100 dots, one per engineer" data-i18n-aria="a_dots"></div></div>
     </div>
     <div>
       <div class="big">100+</div>
-      <p class="desc">engineers trained</p>
+      <p class="desc" data-i18n="d_eng">engineers trained</p>
     </div>
   </section>
 
   <section class="card time">
     <div class="top">
-      <span class="label">Automation</span>
-      <div class="viz"><div class="compare" role="img" aria-label="Before: hours. Now: under 20 minutes.">
+      <span class="label" data-i18n="l_time">Automation</span>
+      <div class="viz"><div class="compare" role="img" aria-label="Before: hours. Now: under 20 minutes." data-i18n-aria="a_bars">
         <div class="bar"><i style="--w:100%"></i></div>
         <div class="bar now"><i style="--w:10%"></i></div>
       </div></div>
     </div>
     <div>
       <div class="big">&lt;20m</div>
-      <p class="desc">config time, was hours</p>
+      <p class="desc" data-i18n="d_time">config time, was hours</p>
     </div>
   </section>
 
   <section class="card ai">
     <div class="text">
-      <span class="label">AI agents</span>
+      <span class="label" data-i18n="l_ai">AI agents</span>
       <div>
-        <div class="big">20+ teams</div>
-        <p class="desc">use the AI agents I built</p>
+        <div class="big" data-i18n="b_ai">20+ teams</div>
+        <p class="desc" data-i18n="d_ai">use the AI agents I built</p>
       </div>
     </div>
     <div class="orb" aria-hidden="true"></div>
@@ -259,17 +287,17 @@
 
   <section class="card up">
     <div class="top">
-      <span class="label">Reliability</span>
+      <span class="label" data-i18n="l_up">Reliability</span>
       <div class="viz"><div class="strip" aria-hidden="true"></div></div>
     </div>
     <div>
-      <div class="big">99.9%</div>
-      <p class="desc">uptime in production</p>
+      <div class="big" data-i18n="b_up">99.9%</div>
+      <p class="desc" data-i18n="d_up">uptime in production</p>
     </div>
   </section>
 
   <section class="card with">
-    <span class="label">Previously at</span>
+    <span class="label" data-i18n="l_with">Previously at</span>
     <div class="logos">
       <span>Vattenfall</span>
       <span>Schwarz Gruppe</span>
@@ -278,5 +306,45 @@
   </section>
 
 </main>
+<footer class="foot">
+  <span>© 2026 Alexander Uba</span>
+  <a href="impressum.html">Impressum</a>
+  <a href="impressum.html#datenschutz">Datenschutz</a>
+</footer>
+<script>
+  /* German for visitors whose browser/system prefers German, English otherwise.
+     Test with ?lang=de or ?lang=en */
+  (function () {
+    var de = {
+      status: "Verfügbar für Projekte",
+      pitch:  "Ich ersetze manuelle Infrastrukturarbeit durch Automatisierung. Freiberuflich, Hamburg.",
+      cta:    "Kontakt über LinkedIn",
+      l_eng:  "Enablement",
+      d_eng:  "Engineers geschult",
+      a_dots: "100 Punkte, einer pro Engineer",
+      l_time: "Automatisierung",
+      d_time: "Konfigurationszeit, vorher Stunden",
+      a_bars: "Vorher: Stunden. Jetzt: unter 20 Minuten.",
+      l_ai:   "KI-Agenten",
+      b_ai:   "20+ Teams",
+      d_ai:   "nutzen meine KI-Agenten",
+      l_up:   "Zuverlässigkeit",
+      b_up:   "99,9 %",
+      d_up:   "Verfügbarkeit in Produktion",
+      l_with: "Bisher bei"
+    };
+    var q = new URLSearchParams(location.search).get("lang");
+    var prefs = navigator.languages || [navigator.language || "en"];
+    var lang = q || (String(prefs[0]).toLowerCase().indexOf("de") === 0 ? "de" : "en");
+    if (lang !== "de") return;
+    document.documentElement.lang = "de";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var t = de[el.getAttribute("data-i18n")]; if (t) el.textContent = t;
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var t = de[el.getAttribute("data-i18n-aria")]; if (t) el.setAttribute("aria-label", t);
+    });
+  })();
+</script>
 </body>
 </html>
